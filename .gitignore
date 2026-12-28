@@ -6,7 +6,11 @@
 /var/
 /vendor/
 ###< symfony/framework-bundle ###
-/composer.lock
-/symfony.lock
-/bin/console
 config.php
+/config/reference.php
+/config/schema.json
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
