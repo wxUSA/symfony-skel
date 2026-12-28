@@ -13,7 +13,7 @@ framework:
         #handler_id: 'PRR\Collection\Service\DebugSessionHandler'
         handler_id: null
         enabled: true
-        cookie_secure: false    # TODO Enable for HTTPS connections!
+        cookie_secure: auto     # Secure on HTTPS requests
         cookie_samesite: lax
         cookie_httponly: true
         #gc_probability: 0

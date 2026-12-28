@@ -14,6 +14,7 @@ parameters:
         pass: '%env(DATABASE_PASS)%'
         db:   '%env(DATABASE_DB)%'
         ssl:  '%env(DATABASE_SSL)%'
+        ssl_ca: '%env(default::DATABASE_SSL_CA)%'
     app.view.page_title: 'Symfony Skeleton App'
     app.email_webmaster: '%env(EMAIL_WEBMASTER)%'
 
@@ -73,7 +74,7 @@ services:
     monolog.formatter.line_with_stacktrace:
         class: Monolog\Formatter\LineFormatter
         arguments:
-            $format: "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%" # error_log adds the time and newline
+            $format: "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n" # error_log adds the time
             $allowInlineLineBreaks: true
             $ignoreEmptyContextAndExtra: true
             $includeStacktraces: true

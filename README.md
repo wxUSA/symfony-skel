@@ -23,6 +23,11 @@ Includes sane defaults for several config files, saving time on pitfalls with mo
    DATABASE_SSL=false
    ```
 
+   `DATABASE_SSL=on` requires an encrypted connection and fails if the server has no TLS. For MySQL, set
+   `DATABASE_SSL_CA` to a CA file to check the server's certificate as well.
+
+   If the app is behind a load balancer or proxy on another host, add its address to `TRUSTED_PROXIES`.
+
 3. **Initialize database schema:**
    ```bash
    composer setup-db
@@ -94,8 +99,9 @@ Clear the cache afterward.
 ## Logging
 
 Production logs go to the PHP error log as plain text with stack traces. They are written only when a request
-logs a warning or worse, together with the messages leading up to it. 404 and 405 errors aren't logged. Containers can switch to stderr in
-`config/packages/monolog.yaml`.
+logs a warning or worse, together with the messages leading up to it. 404 and 405 errors aren't logged. `staging` logs the same way.
+For any other environment name, add a line to `config/packages/monolog.yaml`, or it logs nothing. Containers
+can switch to stderr there too.
 
 ## Features
 
@@ -121,6 +127,9 @@ composer test
 - PHP 8.4 is required, along with `ext-pdo` and `ext-pdo_mysql`.
 - `ErrorController` now runs in dev too, and does JSON as well as HTML.
 - `MyPDOStatement` lost its PHP 7 branch, and `fetchAll()` has PDO's own signature.
-- `MyPDO` connection failures now have code 500, so JSON clients don't get a 400.
+- `MyPDO` has `setField()`, `setFields()`, `placeholdersForSqlIn()` and `keysToPlaceholders()`. Connection
+  failures have code 500, so JSON clients don't get a 400, and the log names the host.
+- `DATABASE_SSL` now works. It had no effect on MySQL, and PostgreSQL always required TLS whatever it said.
+- `TRUSTED_PROXIES` defaults to `127.0.0.1` only, session cookies are Secure on HTTPS, and `staging` logs like prod.
 - Production logs go to the PHP error log instead of JSON on stderr, starting at warning.
 - `composer.lock`, `symfony.lock` and `bin/console` are in git. `config/reference.php` is generated and no longer is.

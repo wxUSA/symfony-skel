@@ -29,7 +29,7 @@ when@test:
                 path: "%kernel.logs_dir%/%kernel.environment%.log"
                 level: debug
 
-when@prod:
+when@prod: &deployed
     monolog:
         handlers:
             main:
@@ -58,3 +58,6 @@ when@prod:
             #    channels: [deprecation]
             #    path: php://stderr
             #    formatter: monolog.formatter.json
+
+# Same logging as prod. An environment without a block here logs nothing, so add a line for each one you use.
+when@staging: *deployed
