@@ -2,7 +2,7 @@
 
 /*
    Connect to a database using PDO (PHP Data Objects)
-   Compatibility: PHP 8.2+
+   Compatibility: PHP 8.4+
 */
 
 namespace weatherUSA\PHPUtil;
@@ -79,7 +79,7 @@ class MyPDO extends PDO
 		return $this->getField($query);
 	}
 
-	static function connectAC($db_config, $read_only = false)
+	static function connectAC(#[\SensitiveParameter] $db_config, $read_only = false)
 	{
 		$host = $db_config['host'];
 		if ($read_only && isset($db_config['read_replica_host']))
@@ -102,7 +102,7 @@ class MyPDO extends PDO
 		catch(PDOException $e)
 		{
 			error_log('Failed to connect to the database server. The error message was: ' . $e->getMessage());
-			throw new Exception('Failed to connect to the database server. This error has been logged.');
+			throw new Exception('Failed to connect to the database server. This error has been logged.', 500);
 		}
 		return false;
 	}
@@ -127,7 +127,7 @@ class MyPDO extends PDO
 		catch(PDOException $e)
 		{
 			error_log('Failed to connect to the database server. The error message was: ' . $e->getMessage());
-			throw new Exception('Failed to connect to the database server. This error has been logged.');
+			throw new Exception('Failed to connect to the database server. This error has been logged.', 500);
 		}
 		return false;
 	}

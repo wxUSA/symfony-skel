@@ -6,40 +6,17 @@ use \PDO;
 use \PDOStatement;
 use \Exception;
 
-if (version_compare(phpversion(), '8.0.0', '<'))
+class MyPDOStatement extends PDOStatement
 {
-	class VersionSpecificPDOStatement extends PDOStatement
+	public $count = 0;
+
+	public function fetchAll(int $mode = PDO::FETCH_DEFAULT, mixed ...$args): array
 	{
-		public $count = 0;
-
-		/** @disregard version-specific may not work on newer php versions in IDE */
-		public function fetchAll($how = NULL, $class_name = NULL, $ctor_args = NULL)
-		{
-			$args = func_get_args();
-			$data = call_user_func_array([get_parent_class(), 'fetchAll'], $args);
-			$this->count = count($data);
-			return $data;
-		}
+		$data = parent::fetchAll($mode, ...$args);
+		$this->count = count($data);
+		return $data;
 	}
-}
-else
-{
-	class VersionSpecificPDOStatement extends PDOStatement
-	{
-		public $count = 0;
 
-		public function fetchAll($mode = PDO::FETCH_DEFAULT, $fetch_argument = NULL, ...$args): array
-		{
-			$args = func_get_args();
-			$data = call_user_func_array([get_parent_class(), 'fetchAll'], $args);
-			$this->count = count($data);
-			return $data;
-		}
-	}
-}
-
-class MyPDOStatement extends VersionSpecificPDOStatement
-{
 	public function fetchAllWithId()
 	{
 		$data = [];
