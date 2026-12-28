@@ -7,25 +7,26 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.4",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "nyrodev/php-template-bundle": "dev-master",
-        "symfony/console": "7.4.*",
-        "symfony/dotenv": "7.4.*",
-        "symfony/flex": "^2.10",
-        "symfony/framework-bundle": "7.4.*",
-        "symfony/mailer": "7.4.*",
-        "symfony/monolog-bundle": "^4.0.1",
-        "symfony/runtime": "7.4.*",
-        "symfony/templating": "7.0.x-dev",
-        "symfony/twig-bundle": "7.4.*",
-        "symfony/yaml": "7.4.*",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
+        "symfony/flex": "^2.12",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/mailer": "8.2.*",
+        "symfony/monolog-bundle": "^4.1.0",
+        "symfony/runtime": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/yaml": "8.2.*",
         "wrpn/powerform-php": "dev-master"
     },
     "require-dev": {
-        "symfony/stopwatch": "7.4.*",
-        "symfony/web-profiler-bundle": "7.4.*"
+        "phpunit/phpunit": "^12.5.51",
+        "symfony/stopwatch": "8.2.*",
+        "symfony/web-profiler-bundle": "8.2.*"
     },
     "repositories": [
         {"type": "vcs", "url": "https://github.com/kremit/powerform-php"}
@@ -58,13 +59,17 @@
         "symfony/polyfill-php74": "*",
         "symfony/polyfill-php80": "*",
         "symfony/polyfill-php81": "*",
-        "symfony/polyfill-php82": "*"
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*"
     },
     "scripts": {
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
+        "pre-install-cmd": "@ensure-env",
+        "pre-update-cmd": "@ensure-env",
         "post-install-cmd": [
             "@auto-scripts"
         ],
@@ -76,7 +81,9 @@
             "@fix-var-perms"
         ],
         "fix-var-perms": "sudo chown -R apache:apache var/",
-        "setup-db": "@php bin/console app:setup-database"
+        "ensure-env": "@php -r \"getenv('COMPOSER_DEV_MODE') === '0' || file_exists('.env') || copy('env-example', '.env');\"",
+        "setup-db": "@php bin/console app:setup-database",
+        "test": "phpunit"
     },
     "conflict": {
         "symfony/symfony": "*"
@@ -84,7 +91,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "7.4.*",
+            "require": "8.2.*",
             "docker": false
         }
     }

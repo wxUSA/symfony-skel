@@ -19,7 +19,9 @@ APP_ENV=dev
 #APP_DEBUG=1
 APP_SECRET=
 APP_SHARE_DIR=var/share
-TRUSTED_PROXIES=127.0.0.1,REMOTE_ADDR
+# Proxies whose X-Forwarded-* headers are trusted. Add your load balancer's address.
+# REMOTE_ADDR trusts every client, so only use it if the proxy is the only way in.
+TRUSTED_PROXIES=127.0.0.1
 ###< symfony/framework-bundle ###
 
 ###> symfony/routing ###
@@ -33,7 +35,10 @@ DATABASE_HOST=db.local
 DATABASE_USER=dbuser
 DATABASE_PASS=changeme
 DATABASE_DB=dbname
+# on: require an encrypted connection; the server must support TLS
 DATABASE_SSL=on
+# MySQL: CA file for checking the server's certificate. Empty means encrypted but not checked.
+DATABASE_SSL_CA=
 
 ###> symfony/mailer ###
 # Use Sendmail command line from php.ini

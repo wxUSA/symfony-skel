@@ -14,8 +14,16 @@ parameters:
         pass: '%env(DATABASE_PASS)%'
         db:   '%env(DATABASE_DB)%'
         ssl:  '%env(DATABASE_SSL)%'
+        ssl_ca: '%env(default::DATABASE_SSL_CA)%'
     app.view.page_title: 'Symfony Skeleton App'
     app.email_webmaster: '%env(EMAIL_WEBMASTER)%'
+
+    # Error response format, see App\Controller\ErrorController:
+    #   auto: JSON for app.error_json_paths and clients that ask for JSON, HTML otherwise (hybrid app)
+    #   json: always JSON (API)
+    #   html: always HTML (web app)
+    app.error_format: auto
+    app.error_json_paths: ['/api']
 
 services:
     # default configuration for services in *this* file
@@ -62,13 +70,11 @@ services:
         alias: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
         public: true
 
-    weatherUSA\PHPUtil\PhpEngineWebTemplate:
-        factory: ['weatherUSA\PHPUtil\PhpEngineWebTemplate', 'factory']
+    # Plain text log lines with readable, multi-line stack traces. Used by prod in config/packages/monolog.yaml.
+    monolog.formatter.line_with_stacktrace:
+        class: Monolog\Formatter\LineFormatter
         arguments:
-            $page_title: '%app.view.page_title%'
-            $template_storage_path: '%kernel.project_dir%/templates'
-            $path: '@router'
-            #$session: '@app.session' # not in symfony 6+, uses rs->getSession() inside class instead
-            $rs: '@request_stack'
-            $df: '@weatherUSA\PHPUtil\DateFormatter'
-
+            $format: "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n" # error_log adds the time
+            $allowInlineLineBreaks: true
+            $ignoreEmptyContextAndExtra: true
+            $includeStacktraces: true

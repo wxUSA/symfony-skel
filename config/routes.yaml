@@ -9,12 +9,3 @@
 
 controllers:
     resource: routing.controllers
-
-# Example front page routes
-hello_twig:
-    path: /
-    controller: App\Controller\HelloController::helloTwig
-
-hello_php:
-    path: /hello-php
-    controller: App\Controller\HelloController::helloPhp
